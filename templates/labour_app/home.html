@@ -1,0 +1,16 @@
+<h2>Labour Dashboard</h2>
+<a href="{% url 'stock_in' %}">Stock In</a> |
+<a href="{% url 'stock_out' %}">Stock Out</a> |
+<a href="{% url 'create_bill' %}">Generate Bill</a>
+
+<h3>Current Stock</h3>
+<table border="1">
+<tr><th>Product</th><th>Quantity (kg)</th><th>Price per kg</th></tr>
+{% for product in products %}
+<tr>
+  <td>{{ product.name }}</td>
+  <td>{{ product.quantity_in_stock }}</td>
+  <td>{{ product.price_per_kg }}</td>
+</tr>
+{% endfor %}
+</table>

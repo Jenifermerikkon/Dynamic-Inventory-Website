@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Bill</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        input[type="number"] {
+            width: 70px;
+            padding: 5px;
+        }
+        input[type="text"] {
+            padding: 5px;
+            width: 250px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Create Bill</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Customer Name:</label>
+    <input type="text" name="customer_name" required><br><br>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price / kg (₹)</th>
+            <th>Quantity (kg)</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price_per_kg }}</td>
+            <td>
+                <input type="number" name="qty_{{ product.id }}" min="0" value="0" step="1">
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <button type="submit">Generate Bill</button>
+</form>
+
+</body>
+</html>

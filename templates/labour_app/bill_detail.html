@@ -1,0 +1,17 @@
+<h2>Bill Detail for {{ bill.customer_name }}</h2>
+<p>Date: {{ bill.date }}</p>
+<p>Total Amount: ₹{{ bill.total_amount }}</p>
+
+<table border="1">
+<tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr>
+{% for item in items %}
+<tr>
+  <td>{{ item.product.name }}</td>
+  <td>{{ item.quantity }}</td>
+  <td>{{ item.price }}</td>
+  <td>{{ item.total }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="{% url 'labour_home' %}">Back to Dashboard</a>
